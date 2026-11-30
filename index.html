@@ -176,32 +176,15 @@ html[lang="en"] .hero h1{line-height:.95;letter-spacing:-.035em;font-size:clamp(
 
 /* شبكة المجالات: التقنية في المركز وكل مجال يدور حولها ويتصل بها */
 .stage{display:grid;place-items:center;position:relative;overflow:clip}
-.stage{gap:6px}
-.orb{position:relative;width:min(540px,100%);aspect-ratio:1;container-type:inline-size;will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.core{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24%;display:grid;place-items:center;border:2px solid var(--gold);
-  background:radial-gradient(circle at 35% 28%,#24498f,#0A1A3A 62%,#071230);box-shadow:0 22px 44px -18px rgba(10,26,58,.85);transition:box-shadow .5s,transform .5s}
-.core::after{content:"";position:absolute;inset:11%;border-radius:18%;border:1.5px solid rgba(214,178,90,.35)}
-.core b{font-family:'Playfair Display',serif;font-weight:900;font-size:max(18px,6cqw);color:var(--gold-hi);letter-spacing:-.04em;direction:ltr}
-.orb.all .core{box-shadow:0 0 0 6px rgba(214,178,90,.25),0 0 60px 10px rgba(214,178,90,.55);transform:translate(-50%,-50%) scale(1.08)}
-.pad{position:absolute;transform:translate(-50%,-50%);font:inherit;cursor:pointer;white-space:nowrap;font-size:max(10.5px,2.8cqw);font-weight:700;padding:.55em .95em;border-radius:999px;color:var(--navy);background:var(--ivory);border:1.5px solid var(--gold);
-  box-shadow:0 10px 22px -12px rgba(10,26,58,.6);transition:background .3s,color .3s,transform .3s,box-shadow .3s;z-index:2}
-.pad::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--gold);opacity:.45;margin-inline-end:.55em;vertical-align:.04em;transition:opacity .3s,box-shadow .3s}
-.pad.hot{transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 0 4px rgba(214,178,90,.45),0 12px 28px -8px rgba(214,178,90,.8)}
-.pad.ok{background:var(--navy);color:var(--gold-hi)}
-.pad.ok::before{opacity:1;box-shadow:0 0 10px 2px var(--gold-hi);background:var(--gold-hi)}
-.pad:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
-.plug{position:absolute;left:0;top:0;width:11%;aspect-ratio:1;border-radius:50%;z-index:3;cursor:grab;touch-action:none;
-  background:radial-gradient(circle at 34% 28%,#fff6d6,#D6B25A 46%,#8f6a1c 100%);box-shadow:0 10px 20px -6px rgba(10,26,58,.65),inset 0 0 0 3px rgba(255,255,255,.35);display:grid;place-items:center}
-.plug::before{content:"";width:34%;height:34%;border-radius:50%;background:#0A1A3A;box-shadow:inset 0 0 0 2px rgba(244,227,174,.7)}
-.plug::after{content:"";position:absolute;inset:-22%;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:plugping 2.2s ease-out infinite}
-.orb.dragging .plug,.orb.all .plug,.orb.busy .plug{cursor:grabbing}
-.orb.dragging .plug::after,.orb.all .plug::after,.orb.busy .plug::after{animation:none}
-@keyframes plugping{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.25);opacity:0}}
-.plug:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
-.orb-cap{margin:0;min-height:1.6em;text-align:center;font-weight:700;color:var(--gold-deep);font-size:.98rem;transition:color .3s}
-.orb-cap.done{color:var(--accent);text-shadow:0 0 18px rgba(214,178,90,.6)}
-@media (prefers-reduced-motion:reduce){.plug::after{animation:none}}
+/* الشعار المجسّم: Three.js على Canvas شفاف فوق قرص كحلي يُرسم داخل المشهد */
+.stage{gap:0}
+.orb{position:relative;width:min(540px,100%);aspect-ratio:1;touch-action:pan-y;cursor:grab;will-change:transform;-webkit-tap-highlight-color:transparent}
+.orb.grab{cursor:grabbing}
+.logo3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.orb.ready .logo3d-cv{opacity:1}
+.orb-fb{position:absolute;inset:8%;border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:900;font-size:min(34vw,220px);color:var(--gold-hi);
+  background:radial-gradient(circle at 35% 28%,#2a5299,#12285a 45%,#050d24);box-shadow:inset 0 0 0 3px var(--gold),0 30px 60px -24px rgba(10,26,58,.8);transition:opacity .5s}
+.orb.ready .orb-fb{opacity:0;pointer-events:none}
 
 /* الشريط المتحرك (marquee) */
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin-top:3vh}
@@ -574,8 +557,7 @@ html[dir="rtl"] #lb .lbn.next svg{transform:none}
           </div>
         </div>
         <div class="stage rv">
-          <div class="orb" id="orb"></div>
-          <p class="orb-cap" id="orbCap" aria-live="polite"></p>
+          <div class="orb" id="orb" role="img" aria-label="Deema — 3D logo"><span class="orb-fb" aria-hidden="true">D</span></div>
         </div>
       </div>
     </div>
@@ -864,129 +846,6 @@ const q = new URLSearchParams(location.search).get('lang');
 if(q==='en'||q==='ar') lang=q;
 
 /* ---------- رسم الصفحة كلها حسب اللغة ---------- */
-/* ============================================================
-   لعبة الوصلة: امسكي الوصلة الذهبية ووصّلي أي مجال بالتقنية
-   حبل بفيزياء (Verlet) + شرارات + حالة تُحفظ عند تبديل اللغة
-   ============================================================ */
-var ORBS = {conn:new Set(), touched:false, stop:null};
-const ORB_FIELDS = [
-  {ar:"الذكاء الاصطناعي",en:"AI",           x:50, y:11},
-  {ar:"الأمن السيبراني",en:"Cybersecurity", x:84, y:30},
-  {ar:"الألعاب",en:"Games",                  x:84, y:70},
-  {ar:"الفضاء",en:"Space",                  x:50, y:89},
-  {ar:"الكيمياء",en:"Chemistry",            x:16, y:70},
-  {ar:"التعليم",en:"Education",             x:16, y:30}
-];
-const ORB_CAP = {
-  ar:{hint:"امسكي الوصلة ووصّليها بأي مجال", n:n=>`${n} من 6 متصلة`, all:"كل شيء متصل بالتقنية ✦"},
-  en:{hint:"Grab the plug and connect any field", n:n=>`${n} of 6 connected`, all:"Everything connects to tech ✦"}
-};
-function orbInit(lang){
-  if(ORBS.stop) ORBS.stop();
-  const orb = $('#orb'), cap = $('#orbCap'); if(!orb) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CAP = ORB_CAP[lang], N = ORB_FIELDS.length;
-  orb.className = 'orb'; orb.innerHTML = '<canvas></canvas><div class="core" aria-hidden="true"><b>&lt;/&gt;</b></div>' +
-    ORB_FIELDS.map((f,k)=>`<button type="button" class="pad" data-k="${k}" style="left:${f.x}%;top:${f.y}%" aria-pressed="false">${f[lang]}</button>`).join('') +
-    `<div class="plug" role="button" tabindex="0" aria-label="${lang==='ar'?'الوصلة: اسحبيها إلى أي مجال':'Plug: drag it to any field'}"></div>`;
-  const cv = orb.querySelector('canvas'), ctx = cv.getContext('2d'), plug = orb.querySelector('.plug'), pads = [...orb.querySelectorAll('.pad')];
-  let ropeL = 0, S = 0, dpr = 1, rope = [], plugP = {x:0,y:0}, target = {x:0,y:0}, dragging = false, anim = null, parts = [], raf = 0, visible = true, alive = true, demoT = 0, t0 = performance.now();
-  const SEG = 22;
-  const dock = () => ({x:S*.5, y:S*.68});
-  const sockPos = k => ({x:ORB_FIELDS[k].x/100*S, y:ORB_FIELDS[k].y/100*S});
-  const core = () => ({x:S/2, y:S/2});
-  function size(){
-    S = orb.clientWidth; dpr = Math.min(devicePixelRatio||1, 2);
-    cv.width = cv.height = Math.round(S*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
-    const d = dock(), c = core(); plugP = {x:d.x, y:d.y}; target = {x:d.x, y:d.y};
-    rope = Array.from({length:SEG},(_,i)=>{const u=i/(SEG-1); const x=c.x+(d.x-c.x)*u, y=c.y+(d.y-c.y)*u; return {x,y,px:x,py:y};});
-  }
-  function updCap(){
-    const n = ORBS.conn.size, all = n===N;
-    orb.classList.toggle('all', all);
-    cap.textContent = all ? CAP.all : (n ? CAP.n(n) : CAP.hint); cap.classList.toggle('done', all);
-    pads.forEach((el,k)=>{ const on=ORBS.conn.has(k); el.classList.toggle('ok',on); el.setAttribute('aria-pressed',on); });
-  }
-  function burst(x,y,n=22,sp=3.2){
-    for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=(.4+Math.random())*sp; parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,l:1,r:1.6+Math.random()*2.4}); }
-  }
-  function connect(k){
-    if(ORBS.conn.has(k)) return; ORBS.conn.add(k); const p=sockPos(k); burst(p.x,p.y);
-    if(ORBS.conn.size===N){ const c=core(); burst(c.x,c.y,60,5); ORBS.conn.forEach(j=>{const q=sockPos(j); burst(q.x,q.y,16,4);}); }
-    updCap();
-  }
-  function disconnect(k){ ORBS.conn.delete(k); updCap(); }
-  function flyTo(p, done){ // الوصلة تطير بنفسها (للعرض التوضيحي ولأزرار لوحة المفاتيح)
-    dragging=false; orb.classList.add('busy'); anim={x:p.x,y:p.y,done};
-  }
-  function plugAt(k, cb){ flyTo(sockPos(k), ()=>{ connect(k); setTimeout(()=>{ flyTo(dock(), ()=>{orb.classList.remove('busy'); cb&&cb();}); },260); }); }
-  function padAtPoint(cx,cy){ for(let k=0;k<N;k++){ const r=pads[k].getBoundingClientRect(), m=10; if(cx>r.left-m&&cx<r.right+m&&cy>r.top-m&&cy<r.bottom+m) return k; } return -1; }
-
-  /* السحب */
-  let off = {x:0,y:0};
-  plug.addEventListener('pointerdown',e=>{ e.preventDefault(); ORBS.touched=true; clearTimeout(demoT); anim=null; orb.classList.remove('busy'); dragging=true; orb.classList.add('dragging'); plug.setPointerCapture(e.pointerId);
-    const r=orb.getBoundingClientRect(); off={x:plugP.x-(e.clientX-r.left), y:plugP.y-(e.clientY-r.top)}; });
-  plug.addEventListener('pointermove',e=>{ if(!dragging) return; const r=orb.getBoundingClientRect();
-    target={x:Math.max(0,Math.min(S,e.clientX-r.left+off.x)), y:Math.max(0,Math.min(S,e.clientY-r.top+off.y))};
-    const h=padAtPoint(r.left+target.x, r.top+target.y); pads.forEach((el,k)=>el.classList.toggle('hot',k===h&&!ORBS.conn.has(k))); });
-  const drop=e=>{ if(!dragging) return; dragging=false; orb.classList.remove('dragging'); const r=orb.getBoundingClientRect();
-    const h=padAtPoint(r.left+target.x, r.top+target.y); pads.forEach(el=>el.classList.remove('hot'));
-    if(h>=0 && !ORBS.conn.has(h)){ target={x:sockPos(h).x,y:sockPos(h).y}; plugP={x:target.x,y:target.y}; connect(h); }
-    target=dock(); };
-  plug.addEventListener('pointerup',drop); plug.addEventListener('pointercancel',drop);
-  /* لوحة المفاتيح والنقر على المجال */
-  pads.forEach((el,k)=>el.addEventListener('click',()=>{ ORBS.touched=true; clearTimeout(demoT); if(ORBS.conn.has(k)) disconnect(k); else if(reduce){ connect(k);} else plugAt(k); }));
-  plug.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const k=[...Array(N).keys()].find(i=>!ORBS.conn.has(i)); if(k!==undefined) plugAt(k); } });
-
-  /* المحاكاة */
-  function step(){
-    const c=core();
-    if(anim){ plugP.x+=(anim.x-plugP.x)*.16; plugP.y+=(anim.y-plugP.y)*.16;
-      if(Math.hypot(anim.x-plugP.x,anim.y-plugP.y)<2){ const d=anim.done; anim=null; target={x:plugP.x,y:plugP.y}; d&&d(); } }
-    else if(dragging){ plugP.x+=(target.x-plugP.x)*.55; plugP.y+=(target.y-plugP.y)*.55; }
-    else { plugP.x+=(target.x-plugP.x)*.14; plugP.y+=(target.y-plugP.y)*.14; }
-    const dd=Math.hypot(plugP.x-c.x,plugP.y-c.y); ropeL+=(Math.max(dd*1.07,S*.2)-ropeL)*.25; const rest=ropeL/(SEG-1);
-    for(let i=1;i<SEG-1;i++){ const q=rope[i], vx=(q.x-q.px)*.985, vy=(q.y-q.py)*.985; q.px=q.x; q.py=q.y; q.x+=vx; q.y+=vy+S*.0016; }
-    for(let it=0;it<16;it++){
-      rope[0].x=c.x; rope[0].y=c.y; rope[SEG-1].x=plugP.x; rope[SEG-1].y=plugP.y;
-      for(let i=0;i<SEG-1;i++){ const a=rope[i], b=rope[i+1]; let dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||1e-4, df=(d-rest)/d*.5;
-        if(i>0){a.x+=dx*df;a.y+=dy*df;} if(i<SEG-2){b.x-=dx*df;b.y-=dy*df;} }
-    }
-    rope[0].x=c.x; rope[0].y=c.y; rope[SEG-1].x=plugP.x; rope[SEG-1].y=plugP.y;
-    const ps=plug.offsetWidth/2; plug.style.transform=`translate(${(plugP.x-ps).toFixed(1)}px,${(plugP.y-ps).toFixed(1)}px)`;
-  }
-  function draw(now){
-    const t=(now-t0)/1000, c=core(), all=ORBS.conn.size===N;
-    ctx.clearRect(0,0,S,S); ctx.lineCap='round'; ctx.lineJoin='round';
-    /* الأسلاك الموصولة */
-    ORBS.conn.forEach(k=>{ const p=sockPos(k), mx=(c.x+p.x)/2, my=(c.y+p.y)/2+S*.05;
-      ctx.beginPath(); ctx.moveTo(c.x,c.y); ctx.quadraticCurveTo(mx,my,p.x,p.y);
-      ctx.setLineDash([]); ctx.strokeStyle='rgba(214,178,90,.9)'; ctx.lineWidth=Math.max(3,S*.008); ctx.shadowColor='rgba(214,178,90,.9)'; ctx.shadowBlur=all?18:8; ctx.stroke();
-      ctx.shadowBlur=0; ctx.setLineDash([S*.025,S*.1]); ctx.lineDashOffset=reduce?0:-t*S*(all?.32:.2); ctx.strokeStyle='#FFF6D6'; ctx.lineWidth=Math.max(2,S*.0065); ctx.stroke(); });
-    ctx.setLineDash([]); ctx.shadowBlur=0;
-    /* الحبل النشط */
-    ctx.beginPath(); ctx.moveTo(rope[0].x,rope[0].y);
-    for(let i=1;i<SEG-1;i++){ const a=rope[i], b=rope[i+1]; ctx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2); }
-    ctx.lineTo(rope[SEG-1].x,rope[SEG-1].y);
-    ctx.strokeStyle='#8f6a1c'; ctx.lineWidth=Math.max(5,S*.0145); ctx.stroke();
-    ctx.strokeStyle='#F4E3AE'; ctx.lineWidth=Math.max(2,S*.005); ctx.stroke();
-    /* الشرارات */
-    ctx.globalCompositeOperation='lighter';
-    for(let i=parts.length-1;i>=0;i--){ const q=parts[i]; q.x+=q.vx; q.y+=q.vy; q.vy+=.06; q.vx*=.985; q.l-=.018; if(q.l<=0){parts.splice(i,1);continue;}
-      ctx.globalAlpha=q.l; ctx.fillStyle='#F4E3AE'; ctx.beginPath(); ctx.arc(q.x,q.y,q.r*q.l+.4,0,6.283); ctx.fill(); }
-    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
-  }
-  function loop(now){ if(!alive) return; if(visible){ step(); draw(now); } raf=requestAnimationFrame(loop); }
-  const ro = new ResizeObserver(()=>{ if(orb.clientWidth!==S) size(); }); ro.observe(orb);
-  const io = new IntersectionObserver(es=>{ visible = es[0].isIntersecting; }); io.observe(orb);
-  size(); updCap(); raf=requestAnimationFrame(loop);
-  ORBS.stop = ()=>{ alive=false; cancelAnimationFrame(raf); clearTimeout(demoT); ro.disconnect(); io.disconnect(); };
-  /* عرض توضيحي: الوصلة توصّل مجالين بنفسها لتعلّم الزائر كيف تُلعب */
-  if(!reduce && !ORBS.touched && ORBS.conn.size===0){
-    demoT=setTimeout(()=>{ if(ORBS.touched||!alive) return; plugAt(0,()=>{ demoT=setTimeout(()=>{ if(!ORBS.touched&&alive) plugAt(1); },500); }); },1500);
-  }
-}
-
 function render(){
   const L = T[lang], pad = n => String(n).padStart(2,'0');
   document.documentElement.lang = lang;
@@ -1043,7 +902,6 @@ function render(){
 
   /* سجلّ الشهادات */
   /* شبكة المجالات في الواجهة: كل مجال مرتبط بمشروع حقيقي في الموقع */
-  orbInit(lang);
   $('#honH').textContent = L.hon.h;
   $('#chdH').textContent = L.hon.c;
   const EMB = `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="18" fill="url(#mg)" stroke="#F4E3AE" stroke-width="1.5"/><path d="M32 13l3.9 8.2 9 1.1-6.6 6.2 1.7 8.9L32 32.9l-8 4.5 1.7-8.9-6.6-6.2 9-1.1z" fill="#0A1A3A"/><path d="M22 41l-5 17 11-5 4 6 3-16M42 41l5 17-11-5" stroke="#D6B25A" stroke-width="2.4" stroke-linejoin="round" fill="#D6B25A" fill-opacity=".35"/><defs><linearGradient id="mg" x1="14" y1="8" x2="50" y2="44"><stop stop-color="#F4E3AE"/><stop offset="1" stop-color="#B8912F"/></linearGradient></defs></svg>`;
@@ -1329,9 +1187,11 @@ function intro(){
 /* ---------- التشغيل ---------- */
 $('#yr').textContent = new Date().getFullYear();
 render();
+window.addEventListener('load',()=>{ if(window.Logo3D) Logo3D.mount($('#orb')); });
 if(reduce) document.body.classList.add('ready');
 intro();
 frame();
 </script>
+<script src="assets/logo3d.js" defer></script>
 </body>
 </html>
