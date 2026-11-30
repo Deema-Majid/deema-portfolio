@@ -1171,7 +1171,7 @@ function intro(){
   const loader = $('#loader'), name = $('#lname'), fg = $('#lfg'), num = $('#lcount');
   const rnd = n => (Math.random()*2-1)*n;
   /* العربية: نفكك الاسم إلى كلمات (لأن فصل حروف العربية يكسر اتصالها). الإنجليزية: حرفًا حرفًا */
-  const parts = lang==='ar' ? ['ديما','ماجد','المعارك'] : 'DEEMA'.split('');
+  const parts = lang==='ar' ? ['ديما'] : 'DEEMA'.split('');
   name.innerHTML = parts.map(p=>`<span style="--x:${rnd(160).toFixed(0)}px;--y:${rnd(120).toFixed(0)}px;--r:${rnd(60).toFixed(0)}deg">${p}</span>`).join('');
   const finish = ()=>{
     loader.classList.add('done');
