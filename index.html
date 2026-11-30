@@ -200,9 +200,6 @@ html[lang="ar"] .orb-cap{direction:rtl}
 @keyframes marq{to{transform:translateX(-50%)}}
 html[dir="rtl"] .track{animation-name:marqR}
 @keyframes marqR{to{transform:translateX(50%)}}
-.hint{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;padding-block:14px}
-.hint b{display:block;width:1px;height:34px;background:var(--gold);transform-origin:top;animation:drip 2s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr}
@@ -569,7 +566,6 @@ html[dir="rtl"] #lb .lbn.next svg{transform:none}
     </div>
     <div>
       <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
-      <div class="wrap hint"><b></b><span data-i="scroll"></span></div>
     </div>
   </section>
 
@@ -681,7 +677,7 @@ const T = {
     nAbout:"من أنا", nProjects:"المشاريع", nAchv:"الإنجازات", nContact:"تواصل",
     role:"مطوّرة · مصمِّمة ألعاب · باحثة",
     tagline:"أربط التقنية بكل ما يشدّني: ألعاب تعلّم، وذكاء اصطناعي يحمي، ومحاكيات تشرح العلم.",
-    cta1:"استكشف المشاريع", cta2:"تواصل معي", scroll:"مرّر للأسفل",
+    cta1:"استكشف المشاريع", cta2:"تواصل معي",
     aKick:"01 — من أنا", aTitle:"أصنع أشياء تحلّ مشكلات حقيقية.",
     aText:"أنا ديما من السعودية. أحب أن أحوّل الفكرة إلى شيء يعمل فعلًا: لعبة تعلّم، أو نموذج ذكاء اصطناعي، أو محاكاة تُرى بالعين. أتعلّم بالتجربة، وأنشر ما أبنيه ليجرّبه الناس.",
     fullName:"ديما بنت ماجد المعارك", cardRole:"مهندسة برمجيات قيد التكوين", tap:"اضغط لتقليب البطاقة ↻",
@@ -704,7 +700,7 @@ const T = {
     nAbout:"About", nProjects:"Projects", nAchv:"Achievements", nContact:"Contact",
     role:"DEVELOPER · GAME DESIGNER · RESEARCHER",
     tagline:"I connect technology to whatever fascinates me: games that teach, AI that protects, and simulators that explain science.",
-    cta1:"Explore projects", cta2:"Get in touch", scroll:"Scroll",
+    cta1:"Explore projects", cta2:"Get in touch",
     aKick:"01 — About", aTitle:"I make things that solve real problems.",
     aText:"I'm Deema, from Saudi Arabia. I love turning an idea into something that actually works: a game that teaches, an AI model, or a simulation you can see. I learn by building, and I ship what I make so people can try it.",
     fullName:"Deema Majid AlMaarik", cardRole:"SOFTWARE ENGINEER IN THE MAKING", tap:"Tap to flip the card ↻",
