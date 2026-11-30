@@ -177,23 +177,24 @@ html[lang="en"] .hero h1{line-height:.95;letter-spacing:-.035em;font-size:clamp(
 /* شبكة المجالات: التقنية في المركز وكل مجال يدور حولها ويتصل بها */
 .stage{display:grid;place-items:center;position:relative;overflow:clip}
 .orb{position:relative;width:min(540px,100%);aspect-ratio:1;container-type:inline-size;will-change:transform}
-.orb-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.orb-bg circle{fill:none;stroke:var(--gold);stroke-opacity:.4}
-.ring{position:absolute;inset:0;animation:ospin 80s linear infinite}
-@keyframes ospin{to{transform:rotate(360deg)}}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lk{stroke:var(--gold);stroke-opacity:.55;stroke-width:1.4}
-.pu{stroke:var(--gold-hi);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:18 700;animation:opulse 3.6s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes opulse{from{stroke-dashoffset:18}to{stroke-dashoffset:-260}}
-.nd{position:absolute;transform:translate(-50%,-50%)}
-.nd i{display:block;font-style:normal;white-space:nowrap;font-size:max(11.5px,2.7cqw);padding:.5em 1.1em;border-radius:999px;font-weight:700;color:var(--navy);background:var(--ivory);border:1px solid var(--gold);box-shadow:0 10px 22px -12px rgba(10,26,58,.6);animation:ospin 80s linear infinite reverse}
-.core{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 28%,#24498f,#0A1A3A 62%,#071230);box-shadow:inset 0 0 0 2px var(--gold),0 24px 46px -18px rgba(10,26,58,.8)}
-.core::before,.core::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:1.5px solid var(--gold);opacity:.55;animation:oping 3.6s ease-out infinite}
-.core::after{animation-delay:1.8s}
-@keyframes oping{from{transform:scale(.86);opacity:.7}to{transform:scale(1.4);opacity:0}}
-.core b{font-family:'Playfair Display',serif;font-weight:900;font-size:max(20px,6.4cqw);color:var(--gold-hi);letter-spacing:-.04em;direction:ltr;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-@media (prefers-reduced-motion:reduce){.ring,.nd i,.pu,.core::before,.core::after{animation:none}}
+.pcb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tr{fill:none;stroke:var(--gold);stroke-opacity:.5;stroke-width:2;stroke-linejoin:round;transition:stroke-opacity .25s,stroke-width .25s}
+.pl{fill:none;stroke:var(--gold-hi);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:22 900;stroke-dashoffset:22;animation:pcbp 3.2s cubic-bezier(.45,0,.35,1) infinite;filter:drop-shadow(0 0 4px var(--gold))}
+@keyframes pcbp{0%{stroke-dashoffset:22}70%,100%{stroke-dashoffset:-330}}
+.pin{fill:var(--gold)}
+.chip{fill:url(#chipg);stroke:var(--gold);stroke-width:2.5}
+.chipg{fill:none;stroke:var(--gold);stroke-opacity:.35;stroke-width:1.5}
+.chipt{font-family:'Playfair Display',serif;font-weight:900;font-size:50px;fill:var(--gold-hi);direction:ltr;letter-spacing:-2px}
+.chip-glow{fill:var(--gold);opacity:0;animation:cglow 3.2s ease-out infinite;transform-origin:300px 300px}
+@keyframes cglow{0%,62%{opacity:0;transform:scale(1)}72%{opacity:.35}100%{opacity:0;transform:scale(1.22)}}
+.pad{position:absolute;transform:translate(-50%,-50%);font:inherit;cursor:pointer;white-space:nowrap;font-size:max(10.5px,2.8cqw);font-weight:700;padding:.5em .95em;border-radius:999px;color:var(--navy);background:var(--ivory);border:1.5px solid var(--gold);
+  box-shadow:0 10px 22px -12px rgba(10,26,58,.6);transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.pad::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--gold);margin-inline-end:.55em;vertical-align:.04em;animation:led 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes led{0%,100%{opacity:.35}12%{opacity:1;box-shadow:0 0 8px var(--gold)}40%{opacity:.35}}
+.pad:hover,.pad:focus-visible,.pad.on{background:var(--navy);color:var(--gold-hi);transform:translate(-50%,-50%) scale(1.07);box-shadow:0 14px 30px -10px rgba(214,178,90,.7)}
+.pad:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.tr.on{stroke-opacity:1;stroke-width:3.2}
+@media (prefers-reduced-motion:reduce){.pl,.chip-glow,.pad::before{animation:none}.pl{stroke-dashoffset:0;stroke-dasharray:none;stroke-opacity:0}}
 
 /* الشريط المتحرك (marquee) */
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin-top:3vh}
@@ -911,15 +912,24 @@ function render(){
 
   /* سجلّ الشهادات */
   /* شبكة المجالات في الواجهة: كل مجال مرتبط بمشروع حقيقي في الموقع */
+  /* لوحة دوائر: كل مجال يتصل بالشريحة (التقنية) بخط توصيل، ونبضة تمشي فيه */
   const FIELDS = [
-    {ar:"الذكاء الاصطناعي",en:"AI"}, {ar:"الأمن السيبراني",en:"Cybersecurity"}, {ar:"الألعاب",en:"Games"},
-    {ar:"الفضاء",en:"Space"}, {ar:"الكيمياء",en:"Chemistry"}, {ar:"القانون",en:"Law"}, {ar:"الصحة",en:"Health"}
+    {ar:"الذكاء الاصطناعي",en:"AI", x:110},{ar:"الأمن السيبراني",en:"Cybersecurity", x:300},{ar:"الألعاب",en:"Games", x:490},
+    {ar:"الفضاء",en:"Space", x:110, b:1},{ar:"الكيمياء",en:"Chemistry", x:300, b:1},{ar:"التعليم",en:"Education", x:490, b:1}
   ];
-  const C = 300, R = 214;
-  const pts = FIELDS.map((f,k)=>{ const t=(-90+k*360/FIELDS.length)*Math.PI/180; return [C+R*Math.cos(t), C+R*Math.sin(t), f[lang]]; });
-  const lines = pts.map(([x,y],k)=>`<line class="lk" x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><line class="pu" style="animation-delay:${(-k*0.52).toFixed(2)}s" x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('');
-  const nodes = pts.map(([x,y,t])=>`<span class="nd" style="left:${(x/6).toFixed(2)}%;top:${(y/6).toFixed(2)}%"><i>${t}</i></span>`).join('');
-  $('#orb').innerHTML = `<svg class="orb-bg" viewBox="0 0 600 600"><circle cx="300" cy="300" r="${R}"/><circle cx="300" cy="300" r="140" stroke-dasharray="3 9"/></svg><div class="ring"><svg viewBox="0 0 600 600">${lines}</svg>${nodes}</div><div class="core"><b>&lt;/&gt;</b></div>`;
+  const PX = {110:255, 300:300, 490:345};
+  const tracePath = f => { const px=PX[f.x], yb=f.b?1:0;
+    // من طرف الشريحة، عمودي قليلًا ثم مائل 45° ثم عمودي إلى المجال (يبدأ من الشريحة ويصل للمجال)
+    const sg = yb?1:-1, y0=300+sg*75, y1=300+sg*90, dx=Math.abs(f.x-px), y2=y1+sg*dx, yEnd=300+sg*255;
+    return f.x===300 ? `M300 ${y0} V${yEnd}` : `M${px} ${y0} V${y1} L${f.x} ${y2} V${yEnd}`; };
+  const rev = f => { // نبضة تبدأ من المجال وتصل للشريحة: نعكس المسار
+    const px=PX[f.x], sg=f.b?1:-1, y0=300+sg*75, y1=300+sg*90, dx=Math.abs(f.x-px), y2=y1+sg*dx, yEnd=300+sg*255;
+    return f.x===300 ? `M300 ${yEnd} V${y0}` : `M${f.x} ${yEnd} V${y2} L${px} ${y1} V${y0}`; };
+  const paths = FIELDS.map((f,k)=>`<path class="tr" data-k="${k}" d="${tracePath(f)}"/><path class="pl" style="animation-delay:${(-k*.53).toFixed(2)}s" d="${rev(f)}"/>`).join('');
+  const pins = FIELDS.map(f=>{const px=PX[f.x], y=f.b?375:225; return `<rect class="pin" x="${px-6}" y="${y-(f.b?0:9)}" width="12" height="9" rx="2"/>`}).join('');
+  const pads = FIELDS.map((f,k)=>`<button type="button" class="pad" data-k="${k}" style="left:${(f.x/6).toFixed(2)}%;top:${f.b?(555/6).toFixed(2):(45/6).toFixed(2)}%;--d:${(-k*.53).toFixed(2)}s" tabindex="-1">${f[lang]}</button>`).join('');
+  $('#orb').innerHTML = `<svg class="pcb" viewBox="0 0 600 600"><defs><radialGradient id="chipg" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#24498f"/><stop offset=".62" stop-color="#0A1A3A"/><stop offset="1" stop-color="#071230"/></radialGradient></defs>${paths}<rect class="chip-glow" x="225" y="225" width="150" height="150" rx="22"/>${pins}<rect class="chip" x="225" y="225" width="150" height="150" rx="22"/><rect class="chipg" x="243" y="243" width="114" height="114" rx="12"/><text class="chipt" x="300" y="318" text-anchor="middle">&lt;/&gt;</text></svg>${pads}`;
+  $('#orb').querySelectorAll('.pad').forEach(el=>{ const tr=$('#orb').querySelector('.tr[data-k="'+el.dataset.k+'"]'); const on=v=>{tr.classList.toggle('on',v);}; el.addEventListener('mouseenter',()=>on(1)); el.addEventListener('mouseleave',()=>on(0)); el.addEventListener('focus',()=>on(1)); el.addEventListener('blur',()=>on(0)); el.addEventListener('touchstart',()=>{el.classList.add('on');on(1);setTimeout(()=>{el.classList.remove('on');on(0);},1400)},{passive:true}); });
   $('#honH').textContent = L.hon.h;
   $('#chdH').textContent = L.hon.c;
   const EMB = `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="18" fill="url(#mg)" stroke="#F4E3AE" stroke-width="1.5"/><path d="M32 13l3.9 8.2 9 1.1-6.6 6.2 1.7 8.9L32 32.9l-8 4.5 1.7-8.9-6.6-6.2 9-1.1z" fill="#0A1A3A"/><path d="M22 41l-5 17 11-5 4 6 3-16M42 41l5 17-11-5" stroke="#D6B25A" stroke-width="2.4" stroke-linejoin="round" fill="#D6B25A" fill-opacity=".35"/><defs><linearGradient id="mg" x1="14" y1="8" x2="50" y2="44"><stop stop-color="#F4E3AE"/><stop offset="1" stop-color="#B8912F"/></linearGradient></defs></svg>`;
