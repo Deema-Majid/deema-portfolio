@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ديما المعارك | Deema AlMaarik — Portfolio</title>
+<title>ديما ماجد المعارك | Deema Majid AlMaarik</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230A1A3A' stroke='%23D6B25A' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='900' text-anchor='middle' fill='%23F4E3AE'%3ED%3C/text%3E%3C/svg%3E">
 <meta name="description" content="ألعاب ونماذج ذكاء اصطناعي ومحاكيات من تصميم وبرمجة ديما المعارك. Games, AI models and simulations built by Deema AlMaarik.">
 
 <!--
@@ -903,10 +904,14 @@ function render(){
 
   /* الأرقام */
   $('#stats').innerHTML = STATS.map((n,i)=>
-    `<div class="stat"><b data-to="${n}">0</b><span>${L.stats[i]}</span></div>`).join('') ;
+    `<div class="stat"><b data-to="${i===2 ? CERTS.length : n}">0</b><span>${L.stats[i]}</span></div>`).join('') ;
 
   /* سجلّ الشهادات */
-  /* شبكة المجالات في الواجهة: كل مجال مرتبط بمشروع حقيقي في الموقع */
+  /* عنوان التبويب والوصف والشعار المجسّم بلغة الصفحة */
+  document.title = lang==='ar' ? 'ديما ماجد المعارك | مطوّرة ومصمّمة ألعاب وباحثة' : 'Deema Majid AlMaarik | Developer, Game Designer & Researcher';
+  const md = document.querySelector('meta[name="description"]');
+  if(md) md.content = lang==='ar' ? 'ألعاب ونماذج ذكاء اصطناعي ومحاكيات علمية من تصميم وبرمجة ديما ماجد المعارك.' : 'Games, AI models and science simulators designed and built by Deema Majid AlMaarik.';
+  const ob = $('#orb'); if(ob) ob.setAttribute('aria-label', lang==='ar' ? 'شعار ديما: حرف الدال يتحوّل إلى رموز المجالات التي تربطها بالتقنية' : "Deema's logo: her initial morphs into the fields she connects with technology");
   $('#honH').textContent = L.hon.h;
   $('#chdH').textContent = L.hon.c;
   const EMB = `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="18" fill="url(#mg)" stroke="#F4E3AE" stroke-width="1.5"/><path d="M32 13l3.9 8.2 9 1.1-6.6 6.2 1.7 8.9L32 32.9l-8 4.5 1.7-8.9-6.6-6.2 9-1.1z" fill="#0A1A3A"/><path d="M22 41l-5 17 11-5 4 6 3-16M42 41l5 17-11-5" stroke="#D6B25A" stroke-width="2.4" stroke-linejoin="round" fill="#D6B25A" fill-opacity=".35"/><defs><linearGradient id="mg" x1="14" y1="8" x2="50" y2="44"><stop stop-color="#F4E3AE"/><stop offset="1" stop-color="#B8912F"/></linearGradient></defs></svg>`;
@@ -1170,7 +1175,7 @@ function intro(){
   const loader = $('#loader'), name = $('#lname'), fg = $('#lfg'), num = $('#lcount');
   const rnd = n => (Math.random()*2-1)*n;
   /* العربية: نفكك الاسم إلى كلمات (لأن فصل حروف العربية يكسر اتصالها). الإنجليزية: حرفًا حرفًا */
-  const parts = lang==='ar' ? ['ديما','المعارك'] : 'DEEMA'.split('');
+  const parts = lang==='ar' ? ['ديما','ماجد','المعارك'] : 'DEEMA'.split('');
   name.innerHTML = parts.map(p=>`<span style="--x:${rnd(160).toFixed(0)}px;--y:${rnd(120).toFixed(0)}px;--r:${rnd(60).toFixed(0)}deg">${p}</span>`).join('');
   const finish = ()=>{
     loader.classList.add('done');
