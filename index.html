@@ -364,6 +364,33 @@ html[lang="en"] .kh-cta i{display:inline-block;transform:scaleX(1)}
 /* ظهور متدرّج عند التمرير */
 .cv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease) calc(var(--i,0)*80ms),transform .8s var(--ease) calc(var(--i,0)*80ms)}
 .cv.in{opacity:1;transform:none}
+/* ===== الإنجازات المميّزة ===== */
+.sh{display:flex;align-items:center;gap:16px;margin:54px 0 0;font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1.4}
+.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir="rtl"] .sh::after{background:linear-gradient(270deg,var(--gold),transparent)}
+.sh-s{margin:6px 0 0;color:var(--muted);font-weight:600;font-size:15px}
+.honors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.hn{--c1:#F4E3AE;--c2:#B8912F;position:relative;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding:26px 26px 24px;border-radius:24px;overflow:hidden;isolation:isolate;color:#F3EEDF;
+  background:radial-gradient(120% 120% at 85% -10%,#1d3a7e,#0A1A3A 58%,#071230);box-shadow:inset 0 0 0 1px rgba(214,178,90,.45),0 30px 50px -34px rgba(10,26,58,.85);transition:transform .5s var(--ease),box-shadow .5s}
+.hn[data-tone="bronze"]{--c1:#F2C79B;--c2:#A8642A}
+.hn:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 1px var(--c1),0 38px 56px -32px rgba(10,26,58,.9)}
+.hn::before{content:"";position:absolute;inset:-40% auto -40% -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);transition:transform 1.1s var(--ease);z-index:-1}
+[dir="rtl"] .hn::before{inset:-40% -60% -40% auto}
+.hn:hover::before{transform:translateX(420%) skewX(-18deg)}
+[dir="rtl"] .hn:hover::before{transform:translateX(-420%) skewX(-18deg)}
+.hn-med{grid-row:span 3;position:relative;width:96px;height:96px;display:grid;place-items:center}
+.hn-med::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--c1),transparent 28%,var(--c2) 52%,transparent 78%,var(--c1));-webkit-mask:radial-gradient(circle,transparent 61%,#000 63%);mask:radial-gradient(circle,transparent 61%,#000 63%);animation:hnspin 12s linear infinite}
+@keyframes hnspin{to{transform:rotate(360deg)}}
+.hn-med svg{width:52px;height:52px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.hn-y{direction:ltr;unicode-bidi:isolate;justify-self:start;font-family:'Playfair Display',serif;font-weight:900;font-size:15px;letter-spacing:.06em;color:var(--c1)}
+.hn-t{margin:0;font-weight:800;font-size:clamp(18px,2.2vw,22px);line-height:1.5}
+.hn-m{margin:0;font-weight:600;font-size:14px;line-height:1.7;color:#b9c3dc}
+.hn-b{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(214,178,90,.3)}
+.hn-b b{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,5vw,46px);line-height:1;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hn-b b.tx{font-family:inherit;font-size:clamp(28px,4vw,38px)}
+.hn-b small{font-weight:700;font-size:13px;color:#b9c3dc}
+@media (prefers-reduced-motion:reduce){.hn-med::before{animation:none}}
+@media (max-width:520px){.hn{grid-template-columns:1fr;padding:24px 22px}.hn-med{grid-row:auto;width:84px;height:84px}}
 /* ===== الشهادات: شرائح تتمدّد ===== */
 .strips{margin-top:30px}
 .spanel[hidden]{display:none}
@@ -593,7 +620,10 @@ html[dir="rtl"] #lb .lbn.next svg{transform:none}
       <h2 class="h2 display" data-i="cTitle"></h2>
       <p class="sub" data-i="cSub"></p>
       <div class="stats" id="stats"></div>
+      <h3 class="sh" id="honH"></h3>
+      <div class="honors" id="honors"></div>
       <div id="khatma"></div>
+      <h3 class="sh" id="chdH"></h3>
       <div class="ctabs">
         <ol class="hidx" id="hidx"></ol>
       </div>
@@ -659,7 +689,8 @@ const T = {
     badge:"ديما • مطوّرة • ألعاب • ذكاء اصطناعي • أبحاث •",
     live:"منشور", wip:"قيد التطوير", res:"بحث", hrs:"ساعة", view:"عرض الشهادة", drag:"اسحبي لتدوير الشهادات",
     kh:{kick:"إنجاز مبارك",t:"ختمتُ <em>كتاب الله</em>",b:"نيل شرف حفظ وختم القرآن الكريم، وهو أعظم توفيق وإنجاز أعتز به.",w:"خطاب تهنئة من مدارس الرواد الأهلية — المرحلة المتوسطة",cta:"اعرض الخطاب",alt:"خطاب تهنئة بختم القرآن الكريم"},
-    grp:{m:"شهادات موهبة",s:"شهادات منصة سطر",o:"شهادات وإنجازات أخرى"}
+    grp:{m:"شهادات موهبة",s:"شهادات منصة سطر",o:"شهادات أخرى"},
+    hon:{h:"إنجازات وتأهّلات",s:"مراكز وميداليات ونتائج في مسابقات وأولمبيادات.",c:"الشهادات والدورات"}
   },
   en:{
     brand:"Deema AlMaarik",
@@ -681,7 +712,8 @@ const T = {
     badge:"DEEMA • BUILDER • GAMES • AI • RESEARCH •",
     live:"Live", wip:"In progress", res:"Research", hrs:"h", view:"View certificate", drag:"Drag to rotate",
     kh:{kick:"A blessed milestone",t:"I memorized the <em>Holy Qur'an</em>, cover to cover",b:"The honor of memorizing and completing the Holy Qur'an — the greatest blessing and achievement I hold dear.",w:"Congratulation letter from Al-Rowad Private Schools — Middle Stage",cta:"View the letter",alt:"Congratulation letter for completing the Qur'an"},
-    grp:{m:"Mawhiba programs",s:"Satr platform courses",o:"Other certificates & achievements"}
+    grp:{m:"Mawhiba programs",s:"Satr platform courses",o:"Other certificates"},
+    hon:{h:"Achievements & qualifications",s:"Medals, placements and results from competitions and olympiads.",c:"Certificates & courses"}
   }
 };
 
@@ -772,8 +804,6 @@ const PROJECTS = [
 const CERTS = [
  { g:"o", y:"2026", t:{ar:"حضور: كيف نختبر موثوقية الذكاء الاصطناعي؟",en:"Attendance: How Do We Test the Trustworthiness of AI?"}, m:{ar:"نادي الهندسة الكهربائية، جامعة الملك سعود · سايبر نكست · 12 نوفمبر",en:"Electrical Engineering Club, King Saud University · IS CyberNext · 12 Nov"}, h:"", img:"assets/cert-eec-ai-trust-2026.jpg" },
  { g:"m", y:"2026", t:{ar:"برنامج موهبة الإثرائي: علم البيانات والذكاء الاصطناعي",en:"Mawhiba Enrichment: Data Science & AI"}, m:{ar:"جامعة الإمام محمد بن سعود الإسلامية",en:"Imam Mohammad Ibn Saud Islamic University"}, h:60, img:"assets/cert-ds-ai-2026.jpg" },
- { g:"o", y:"2026", t:{ar:"الأولمبياد العالمي للروبوت — ميدالية برونزية",en:"World Robot Olympiad — Bronze Medal"}, m:{ar:"إنجاز عالمي",en:"International achievement"}, h:"", img:"" },
- { g:"o", y:"2026", t:{ar:"أولمبياد الموهبة الوطني «نسمو» — الفيزياء",en:"National Gifted Olympiad (Nusmo) — Physics"}, m:{ar:"اجتياز المرحلة الأولى بدرجة 88 والترشّح للمرحلة الثانية · 18 أكتوبر",en:"Passed phase one with a score of 88 and advanced to phase two · 18 Oct"}, h:"", img:"" },
  { g:"m", y:"2026", t:{ar:"مسابقة كانجارو للرياضيات",en:"Kangaroo Mathematics Contest"}, m:{ar:"مشاركة على مدى 4 سنوات",en:"Four years of participation"}, h:"", img:"assets/cert-kangaroo-2026.jpg" },
  { g:"m", y:"2025", t:{ar:"عالم البيانات: من الاحتمال إلى التفسير",en:"The World of Data: From Probability to Interpretation"}, m:{ar:"برنامج موهبة الإثرائي — مدارس منارات الرياض",en:"Mawhiba Enrichment — Manarat Al-Riyadh Schools"}, h:75, img:"assets/cert-probability-2025.jpg" },
  { g:"m", y:"2025", t:{ar:"برنامج موهبة التأهيلي للغة الإنجليزية",en:"Mawhiba English Preparatory Program"}, m:{ar:"عامان متتاليان",en:"Two consecutive years"}, h:60, img:"assets/cert-english-2025.jpg" },
@@ -784,6 +814,16 @@ const CERTS = [
 ];
 
 /* أرقام الإنجازات (تُعدّ تلقائيًا): [الرقم، المفتاح في النصوص] */
+const HONORS = [
+  { y:"2026", icon:"medal", tone:"bronze",
+    t:{ar:"الأولمبياد العالمي للروبوت (WRO)",en:"World Robot Olympiad (WRO)"},
+    m:{ar:"إنجاز عالمي",en:"International achievement"},
+    big:{ar:"برونزية",en:"Bronze"}, lab:{ar:"ميدالية",en:"medal"} },
+  { y:"2026", icon:"atom", tone:"gold",
+    t:{ar:"أولمبياد الموهبة الوطني «نسمو» — الفيزياء",en:"National Gifted Olympiad (Nusmo) — Physics"},
+    m:{ar:"اجتياز المرحلة الأولى والترشّح للمرحلة الثانية · 18 أكتوبر",en:"Passed phase one and advanced to phase two · 18 Oct"},
+    big:{ar:"88",en:"88"}, lab:{ar:"درجة المرحلة الأولى",en:"phase-one score"} }
+];
 const STATS = [11, 315, 17, 1];
 
 /* ==========================================================================
@@ -856,6 +896,17 @@ function render(){
     `<div class="stat"><b data-to="${n}">0</b><span>${L.stats[i]}</span></div>`).join('') ;
 
   /* سجلّ الشهادات */
+  $('#honH').textContent = L.hon.h;
+  $('#chdH').textContent = L.hon.c;
+  const EMB = `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="18" fill="url(#mg)" stroke="#F4E3AE" stroke-width="1.5"/><path d="M32 13l3.9 8.2 9 1.1-6.6 6.2 1.7 8.9L32 32.9l-8 4.5 1.7-8.9-6.6-6.2 9-1.1z" fill="#0A1A3A"/><path d="M22 41l-5 17 11-5 4 6 3-16M42 41l5 17-11-5" stroke="#D6B25A" stroke-width="2.4" stroke-linejoin="round" fill="#D6B25A" fill-opacity=".35"/><defs><linearGradient id="mg" x1="14" y1="8" x2="50" y2="44"><stop stop-color="#F4E3AE"/><stop offset="1" stop-color="#B8912F"/></linearGradient></defs></svg>`;
+  const ATOM = `<svg viewBox="0 0 64 64" fill="none" stroke="#F4E3AE" stroke-width="2.4"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="4.6" fill="#D6B25A" stroke="none"/></svg>`;
+  const HICON = { medal: EMB, atom: ATOM };
+  $('#honors').innerHTML = HONORS.map(h=>`<article class="hn" data-tone="${h.tone}">
+      <div class="hn-med">${HICON[h.icon]}</div>
+      <div><span class="hn-y">${h.y}</span><h4 class="hn-t">${h.t[lang]}</h4></div>
+      <p class="hn-m">${h.m[lang]}</p>
+      <div class="hn-b"><b class="${/^[0-9]+$/.test(h.big[lang])?'':'tx'}">${h.big[lang]}</b><small>${h.lab[lang]}</small></div>
+    </article>`).join('');
   $('#khatma').innerHTML = `<button class="khatma cv" data-img="assets/cert-khatma.jpg" aria-label="${L.kh.cta}">
     <span class="kh-txt">
       <span class="kh-kick">${L.kh.kick}</span>
@@ -867,7 +918,6 @@ function render(){
     <span class="kh-card"><img src="assets/cert-khatma.jpg" alt="${L.kh.alt}" loading="lazy"></span>
   </button>`;
   $('#hidx').innerHTML = ['m','s','o'].map((g,i)=>`<li><a role="tab" tabindex="0" data-g="${g}"><span>${CERTS.filter(c=>c.g===g).length}</span>${L.grp[g]}</a></li>`).join('') + '<li class=\"bar\" aria-hidden=\"true\"></li>';
-  const EMB = `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="18" fill="url(#mg)" stroke="#F4E3AE" stroke-width="1.5"/><path d="M32 13l3.9 8.2 9 1.1-6.6 6.2 1.7 8.9L32 32.9l-8 4.5 1.7-8.9-6.6-6.2 9-1.1z" fill="#0A1A3A"/><path d="M22 41l-5 17 11-5 4 6 3-16M42 41l5 17-11-5" stroke="#D6B25A" stroke-width="2.4" stroke-linejoin="round" fill="#D6B25A" fill-opacity=".35"/><defs><linearGradient id="mg" x1="14" y1="8" x2="50" y2="44"><stop stop-color="#F4E3AE"/><stop offset="1" stop-color="#B8912F"/></linearGradient></defs></svg>`;
   const ZOOM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>`;
   $('#strips').innerHTML = ['m','s','o'].map(g=>{
     const list = CERTS.filter(c=>c.g===g).sort((a,b)=>a.y-b.y);   // من الأقدم إلى الأحدث
