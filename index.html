@@ -473,7 +473,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .badge:hover{transform:scale(1.1)}
 .badge svg{position:absolute;inset:0;width:100%;height:100%}
 .badge text{font-size:9.2px;font-weight:600;letter-spacing:.18em;fill:var(--gold);font-family:'IBM Plex Sans Arabic',sans-serif}
-html[lang="ar"] .badge text{letter-spacing:0;font-weight:600;direction:rtl;text-anchor:end}  /* العربية تُقرأ عكس عقارب الساعة على الدائرة */
+/* سفاري على الآيفون يفكّك الحروف العربية على المسار الدائري، فنعرض بالعربية حلقة ذهبية منقّطة بدل النص */
+.badge-ring{display:none;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 9.586}
+html[lang="ar"] .badge text{display:none}
+html[lang="ar"] .badge-ring{display:block}  /* العربية تُقرأ عكس عقارب الساعة على الدائرة */
 .badge em{font-style:normal;color:var(--gold);font-size:20px;position:relative}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(5,12,30,.94);display:none;place-items:center;padding:24px;cursor:zoom-out;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #lb.open{display:grid;animation:fade .35s ease}
@@ -541,6 +544,7 @@ html[dir="rtl"] #lb .lbn.next svg{transform:none}
   <svg viewBox="0 0 100 100" id="badgeSvg">
     <defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
     <text><textPath href="#circ" id="badgeTxt"></textPath></text>
+    <circle class="badge-ring" cx="50" cy="50" r="37"/>
   </svg>
   <em>↑</em>
 </a>
