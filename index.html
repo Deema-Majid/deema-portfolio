@@ -818,6 +818,7 @@ const CERTS = [
  { g:"o", y:"2026", t:{ar:"حضور: كيف نختبر موثوقية الذكاء الاصطناعي؟",en:"Attendance: How Do We Test the Trustworthiness of AI?"}, m:{ar:"نادي الهندسة الكهربائية، جامعة الملك سعود · سايبر نكست · 12 نوفمبر",en:"Electrical Engineering Club, King Saud University · IS CyberNext · 12 Nov"}, h:"", img:"assets/cert-eec-ai-trust-2026.jpg" },
  { g:"o", y:"2026", t:{ar:"مبادئ الذكاء الاصطناعي",en:"Fundamentals of Artificial Intelligence"}, m:{ar:"الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) · مبادرة مليون سعودي للذكاء الاصطناعي · 1 ديسمبر",en:"SDAIA · One Million Saudis in AI initiative · 1 Dec"}, h:"", img:"assets/cert-sdaia-ai-2026.jpg" },
  { g:"m", y:"2026", t:{ar:"برنامج موهبة الإثرائي: علم البيانات والذكاء الاصطناعي",en:"Mawhiba Enrichment: Data Science & AI"}, m:{ar:"جامعة الإمام محمد بن سعود الإسلامية",en:"Imam Mohammad Ibn Saud Islamic University"}, h:60, img:"assets/cert-ds-ai-2026.jpg" },
+ { g:"m", y:"2026", t:{ar:"تطوير الألعاب ثنائية الأبعاد باستخدام Godot",en:"2D Game Development Using Godot"}, m:{ar:"برنامج موهبة الإثرائي المهاري، بالتعاون مع الأكاديمية السعودية الرقمية",en:"Mawhiba Skills Enrichment Program, with the Saudi Digital Academy"}, h:9, img:"assets/cert-godot-2026.jpg" },
  { g:"m", y:"2026", t:{ar:"مسابقة كانجارو للرياضيات",en:"Kangaroo Mathematics Contest"}, m:{ar:"مشاركة على مدى 4 سنوات",en:"Four years of participation"}, h:"", img:"assets/cert-kangaroo-2026.jpg" },
  { g:"m", y:"2026", t:{ar:"فصول موهبة",en:"Mawhiba Classes"}, m:{ar:"ثلاث سنوات: 2024 و2025 و2026",en:"Three years: 2024, 2025 and 2026"}, h:"", img:"assets/cert-mawhiba-classes-2026.jpg" },
  { g:"m", y:"2025", t:{ar:"عالم البيانات: من الاحتمال إلى التفسير",en:"The World of Data: From Probability to Interpretation"}, m:{ar:"برنامج موهبة الإثرائي — مدارس منارات الرياض",en:"Mawhiba Enrichment — Manarat Al-Riyadh Schools"}, h:75, img:"assets/cert-probability-2025.jpg" },
@@ -844,7 +845,7 @@ const HONORS = [
     m:{ar:"الترشّح بمشروع NeuroShield في المسار البحثي · 18 نوفمبر",en:"Nominated with the NeuroShield project in the research track · 18 Nov"},
     big:{ar:"مرشّحة",en:"Nominated"}, lab:{ar:"الحالة",en:"status"} }
 ];
-const STATS = [12, 315, 17, 1];
+const STATS = [12, 324, 17, 1];
 
 /* ==========================================================================
    الكود: تحت هذا السطر لا تحتاجين لتغيير شيء. كل جزء له شرح بسيط.
@@ -947,7 +948,7 @@ function render(){
     const list = CERTS.filter(c=>c.g===g).sort((a,b)=>a.y-b.y);   // من الأقدم إلى الأحدث
     const n = list.length, x = n<=3 ? 2.2 : n<=5 ? 4 : 6;
     const items = list.map((c,k)=>
-      `<button class="sl" style="--i:${k}" aria-expanded="false" data-y="${c.y}" data-t="${c.t[lang]}" data-m="${c.m[lang]}" data-h="${c.h?c.h+' '+L.hrs:''}" ${c.img?`data-img="${c.img}"`:''}>
+      `<button class="sl" style="--i:${k}" aria-expanded="false" data-y="${c.y}" data-t="${c.t[lang]}" data-m="${c.m[lang]}" data-h="${c.h?c.h+' '+(lang==='ar'&&c.h>2&&c.h<11?'ساعات':L.hrs):''}" ${c.img?`data-img="${c.img}"`:''}>
         <span class="sl-tab"><b>${c.y}</b><em>${c.t[lang]}</em></span>
         <span class="sl-pic ${c.img?'':'sl-emb'}">${c.img?`<img src="${c.img}" alt="${c.t[lang]}" loading="lazy" draggable="false">`:EMB}</span>
         <span class="sl-zoom">${ZOOM}</span>
