@@ -235,7 +235,9 @@ html[dir="rtl"] .track{animation-name:marqR}
 
 .periodic{margin-top:70px}
 .periodic h3{font-weight:600;font-size:clamp(20px,2.6vw,30px);margin-bottom:22px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}}
 .el{
   position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
   background:var(--card);display:flex;flex-direction:column;justify-content:flex-end;
@@ -732,9 +734,9 @@ const MARQUEE = {
 
 /* جدول المهارات: [الرمز، الاسم عربي، الاسم إنجليزي] */
 const SKILLS = [
-  ["Py","بايثون","Python"],["Js","جافاسكربت","JavaScript"],["Ht","HTML و CSS","HTML & CSS"],["Ts","ريأكت وتايب سكربت","React & TypeScript"],
+  ["Py","بايثون","Python"],["Ht","HTML و CSS","HTML & CSS"],
   ["Ai","ذكاء اصطناعي","Machine Learning"],["Cv","رؤية حاسوبية","Computer Vision"],["Cy","أمن سيبراني","Cybersecurity"],["Ds","تحليل بيانات","Data Analysis"],
-  ["Gd","تصميم ألعاب","Game Design"],["3d","رسوم ثلاثية الأبعاد","3D (Three.js)"],["Rb","روبوتات","Robotics"],["Ux","تجربة المستخدم","UX Design"]
+  ["Gd","تصميم ألعاب","Game Design"],["Rb","روبوتات","Robotics"]
 ];
 
 /* المشاريع. لإضافة مشروع جديد: انسخي أي كتلة {…} وغيّري محتواها.
