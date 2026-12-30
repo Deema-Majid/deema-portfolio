@@ -963,8 +963,8 @@ function render(){
   /* أزرار التواصل: يظهر الزر فقط إن كان الرابط مكتوبًا */
   let b = '';
   if(CONTACT.email)    b += `<a class="btn fill" href="mailto:${CONTACT.email}">${lang==='ar'?'راسلني':'Email me'}</a>`;
-  if(CONTACT.linkedin) b += `<a class="btn line" href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`;
-  if(CONTACT.github)   b += `<a class="btn ${CONTACT.email?'line':'fill'}" href="${CONTACT.github}" target="_blank" rel="noopener">GitHub</a>`;
+  if(CONTACT.linkedin) b += `<a class="btn fill" href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`;
+  if(CONTACT.github)   b += `<a class="btn fill" href="${CONTACT.github}" target="_blank" rel="noopener">GitHub</a>`;
   $('#contactBtns').innerHTML = b;
 
   watch();   // نخبر «المراقب» بالعناصر الجديدة
